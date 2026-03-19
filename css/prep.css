@@ -1,0 +1,110 @@
+/* Prep Center specific styles */
+.prep-container {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 2rem;
+    padding: 0 5%;
+    margin-top: 2rem;
+}
+
+.prep-sidebar {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 1.5rem;
+    height: fit-content;
+    position: sticky;
+    top: 100px;
+}
+
+.prep-nav-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    border-radius: 12px;
+    color: #94a3b8;
+    cursor: pointer;
+    transition: var(--transition);
+    margin-bottom: 0.5rem;
+}
+
+.prep-nav-item:hover, .prep-nav-item.active {
+    background: rgba(99, 102, 241, 0.1);
+    color: var(--primary);
+}
+
+.prep-nav-item i {
+    width: 20px;
+}
+
+.prep-content {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 2.5rem;
+}
+
+.topic-list {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.topic-card {
+    background: rgba(15, 23, 42, 0.5);
+    border: 1px solid var(--border-color);
+    padding: 1.5rem;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: var(--transition);
+}
+
+.topic-card:hover {
+    border-color: var(--primary);
+    transform: translateX(5px);
+}
+
+.topic-info h4 {
+    margin-bottom: 0.25rem;
+}
+
+.topic-info p {
+    font-size: 0.875rem;
+    color: #64748b;
+}
+
+.btn-outline {
+    border: 1px solid var(--primary);
+    color: var(--primary);
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.875rem;
+    transition: var(--transition);
+}
+
+.btn-outline:hover {
+    background: var(--primary);
+    color: white;
+}
+
+@media (max-width: 992px) {
+    .prep-container {
+        grid-template-columns: 1fr;
+    }
+    .prep-sidebar {
+        position: relative;
+        top: 0;
+        display: flex;
+        overflow-x: auto;
+        gap: 1rem;
+        padding: 1rem;
+    }
+    .prep-nav-item {
+        margin-bottom: 0;
+        white-space: nowrap;
+    }
+}

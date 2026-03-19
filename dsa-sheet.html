@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DSA Sheet | JobHub</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dsa.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <nav class="glass scrolled">
+        <div class="logo">JobHub</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="jobs.html">Job Portal</a></li>
+            <li><a href="prep.html">Preparation</a></li>
+            <li><a href="hiring.html">Companies</a></li>
+            <li><a href="dsa-sheet.html" class="active">DSA Sheet</a></li>
+        </ul>
+        <button class="btn-primary" onclick="resetProgress()">Reset Sheet</button>
+    </nav>
+
+    <main style="padding-top: 100px;">
+        <header class="section-title">
+            <h2>Topic-wise <span>DSA Sheet</span></h2>
+            <p style="color: #94a3b8; margin-top: 1rem;">The definitive guide to mastering DSA for interviews. Track your progress below.</p>
+        </header>
+
+        <div class="dsa-container" id="dsa-sheet-root">
+            <!-- DSA Topics and Problems will be injected here via JS -->
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 JobHub Portal. Built for Developers.</p>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        lucide.createIcons();
+
+        const dsaData = [
+            {
+                topic: "Basic Arrays",
+                problems: [
+                    { id: 1, name: "Largest Element in Array", difficulty: "easy", link: "#" },
+                    { id: 2, name: "Second Largest Element", difficulty: "easy", link: "#" },
+                    { id: 3, name: "Check if Array is Sorted", difficulty: "easy", link: "#" },
+                    { id: 4, name: "Remove Duplicates", difficulty: "easy", link: "#" }
+                ]
+            },
+            {
+                topic: "Sorting Techniques",
+                problems: [
+                    { id: 5, name: "Selection Sort", difficulty: "medium", link: "#" },
+                    { id: 6, name: "Bubble Sort", difficulty: "easy", link: "#" },
+                    { id: 7, name: "Insertion Sort", difficulty: "medium", link: "#" },
+                    { id: 8, name: "Merge Sort", difficulty: "hard", link: "#" }
+                ]
+            },
+            {
+                topic: "Linked List",
+                problems: [
+                    { id: 9, name: "Reverse a Linked List", difficulty: "medium", link: "#" },
+                    { id: 10, name: "Detect Loop in LL", difficulty: "medium", link: "#" },
+                    { id: 11, name: "Intersection of two LL", difficulty: "medium", link: "#" },
+                    { id: 12, name: "Check if LL is Palindrome", difficulty: "easy", link: "#" }
+                ]
+            }
+        ];
+
+        // Load progress from localStorage
+        let progress = JSON.parse(localStorage.getItem('jobhub_dsa_progress')) || {};
+
+        function renderSheet() {
+            const root = document.getElementById('dsa-sheet-root');
+            root.innerHTML = dsaData.map(section => {
+                const total = section.problems.length;
+                const completed = section.problems.filter(p => progress[p.id]).length;
+                const percentage = (completed / total) * 100;
+
+                return `
+                    <div class="topic-section">
+                        <div class="topic-header">
+                            <div>
+                                <h4 style="font-size: 1.25rem;">${section.topic}</h4>
+                                <span style="font-size: 0.875rem; color: #94a3b8;">${completed}/${total} Solved</span>
+                            </div>
+                            <div class="progress-bar-container">
+                                <div class="progress-fill" style="width: ${percentage}%"></div>
+                            </div>
+                        </div>
+                        <div class="problem-list">
+                            ${section.problems.map(p => `
+                                <div class="problem-item ${progress[p.id] ? 'completed' : ''}">
+                                    <div class="checkbox ${progress[p.id] ? 'checked' : ''}" onclick="toggleProblem(${p.id})"></div>
+                                    <h5 style="font-weight: 500;">${p.name}</h5>
+                                    <span class="difficulty-tag ${p.difficulty}">${p.difficulty.charAt(0).toUpperCase() + p.difficulty.slice(1)}</span>
+                                    <a href="${p.link}" class="btn-outline" style="text-align: center;">Problem Link</a>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function toggleProblem(id) {
+            progress[id] = !progress[id];
+            localStorage.setItem('jobhub_dsa_progress', JSON.stringify(progress));
+            renderSheet();
+        }
+
+        function resetProgress() {
+            if(confirm('Are you sure you want to reset all progress?')) {
+                progress = {};
+                localStorage.setItem('jobhub_dsa_progress', JSON.stringify(progress));
+                renderSheet();
+            }
+        }
+
+        renderSheet();
+    </script>
+</body>
+</html>

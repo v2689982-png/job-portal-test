@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jobs | JobHub</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/jobs.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <nav class="glass scrolled">
+        <div class="logo">JobHub</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="jobs.html" class="active">Job Portal</a></li>
+            <li><a href="prep.html">Preparation</a></li>
+            <li><a href="hiring.html">Companies</a></li>
+            <li><a href="dsa-sheet.html">DSA Sheet</a></li>
+        </ul>
+        <button class="btn-primary">Post a Job</button>
+    </nav>
+
+    <main style="padding-top: 100px;">
+        <header class="section-title">
+            <h2>Find Your <span>Dream Career</span></h2>
+            <p style="color: #94a3b8; margin-top: 1rem;">Browse through thousands of job openings from top tech companies.</p>
+        </header>
+
+        <div class="search-container">
+            <input type="text" placeholder="Search by role, company, or keyword...">
+            <button class="btn-primary">Search</button>
+        </div>
+
+        <div class="filters">
+            <button class="filter-btn active">All Jobs</button>
+            <button class="filter-btn">Engineering</button>
+            <button class="filter-btn">Design</button>
+            <button class="filter-btn">Product</button>
+            <button class="filter-btn">Remote</button>
+        </div>
+
+        <section class="grid" id="job-listings">
+            <!-- Job listing cards will go here -->
+            <div class="card job-card">
+                <div class="job-header">
+                    <div class="company-logo">G</div>
+                    <span style="color: #94a3b8; font-size: 0.875rem;">2h ago</span>
+                </div>
+                <h3>Senior Frontend Engineer</h3>
+                <p>Google • Mountain View, CA</p>
+                <div class="job-tags">
+                    <span class="tag">Full-time</span>
+                    <span class="tag">React</span>
+                    <span class="tag">$180k - $240k</span>
+                </div>
+                <button class="btn-primary" style="margin-top: 1.5rem; width: 100%;">Apply Now</button>
+            </div>
+
+            <div class="card job-card">
+                <div class="job-header">
+                    <div class="company-logo">M</div>
+                    <span style="color: #94a3b8; font-size: 0.875rem;">5h ago</span>
+                </div>
+                <h3>Software Development Engineer II</h3>
+                <p>Microsoft • Redmond, WA</p>
+                <div class="job-tags">
+                    <span class="tag">Remote</span>
+                    <span class="tag">Azure</span>
+                    <span class="tag">$150k - $210k</span>
+                </div>
+                <button class="btn-primary" style="margin-top: 1.5rem; width: 100%;">Apply Now</button>
+            </div>
+
+            <div class="card job-card">
+                <div class="job-header">
+                    <div class="company-logo">A</div>
+                    <span style="color: #94a3b8; font-size: 0.875rem;">1d ago</span>
+                </div>
+                <h3>Technical Program Manager</h3>
+                <p>Amazon • Seattle, WA</p>
+                <div class="job-tags">
+                    <span class="tag">Full-time</span>
+                    <span class="tag">AWS</span>
+                    <span class="tag">$165k - $225k</span>
+                </div>
+                <button class="btn-primary" style="margin-top: 1.5rem; width: 100%;">Apply Now</button>
+            </div>
+
+            <div class="card job-card">
+                <div class="job-header">
+                    <div class="company-logo">N</div>
+                    <span style="color: #94a3b8; font-size: 0.875rem;">2d ago</span>
+                </div>
+                <h3>Data Scientist</h3>
+                <p>Netflix • Los Gatos, CA</p>
+                <div class="job-tags">
+                    <span class="tag">Remote</span>
+                    <span class="tag">Python</span>
+                    <span class="tag">$190k - $260k</span>
+                </div>
+                <button class="btn-primary" style="margin-top: 1.5rem; width: 100%;">Apply Now</button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 JobHub Portal. Built for Developers.</p>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

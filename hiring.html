@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Company Insights | JobHub</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/hiring.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <nav class="glass scrolled">
+        <div class="logo">JobHub</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="jobs.html">Job Portal</a></li>
+            <li><a href="prep.html">Preparation</a></li>
+            <li><a href="hiring.html" class="active">Companies</a></li>
+            <li><a href="dsa-sheet.html">DSA Sheet</a></li>
+        </ul>
+        <button class="btn-primary">Track Progress</button>
+    </nav>
+
+    <main style="padding-top: 100px;">
+        <header class="section-title">
+            <h2>Company <span>Hiring Process</span></h2>
+            <p style="color: #94a3b8; margin-top: 1rem;">Crack the code of top tech companies with detailed hiring insights.</p>
+        </header>
+
+        <div class="company-grid">
+            <div class="company-select-card active" onclick="showCompany('google')">
+                <div class="company-logo" style="margin: 0 auto 1rem; font-size: 2rem;">G</div>
+                <h4>Google</h4>
+            </div>
+            <div class="company-select-card" onclick="showCompany('microsoft')">
+                <div class="company-logo" style="margin: 0 auto 1rem; font-size: 2rem;">M</div>
+                <h4>Microsoft</h4>
+            </div>
+            <div class="company-select-card" onclick="showCompany('amazon')">
+                <div class="company-logo" style="margin: 0 auto 1rem; font-size: 2rem;">A</div>
+                <h4>Amazon</h4>
+            </div>
+            <div class="company-select-card" onclick="showCompany('tcs')">
+                <div class="company-logo" style="margin: 0 auto 1rem; font-size: 2rem;">T</div>
+                <h4>TCS</h4>
+            </div>
+        </div>
+
+        <div class="insights-content" id="insights-container">
+            <div class="insight-section">
+                <div class="insight-header">
+                    <div>
+                        <h3 id="company-name">Google Hiring Process</h3>
+                        <p id="company-tagline" style="color: #64748b;">The benchmark for technical recruitment.</p>
+                    </div>
+                </div>
+
+                <h4>Exam Pattern</h4>
+                <div class="pattern-grid" id="exam-pattern">
+                    <div class="pattern-item">
+                        <h5>Round 1</h5>
+                        <p>Online Coding (2 Questions, 45-60 mins)</p>
+                    </div>
+                    <div class="pattern-item">
+                        <h5>Round 2-4</h5>
+                        <p>Technical Interviews (DSA, System Design)</p>
+                    </div>
+                    <div class="pattern-item">
+                        <h5>Round 5</h5>
+                        <p>Googliness & Leadership</p>
+                    </div>
+                </div>
+
+                <h4>Syllabus & Topics</h4>
+                <ul class="syllabus-list" id="syllabus">
+                    <li><i data-lucide="check-circle-2"></i> Advanced Data Structures (Graphs, Trees)</li>
+                    <li><i data-lucide="check-circle-2"></i> Dynamic Programming & Algorithms</li>
+                    <li><i data-lucide="check-circle-2"></i> Scalable System Design</li>
+                    <li><i data-lucide="check-circle-2"></i> Cognitive Ability & Teamwork</li>
+                </ul>
+
+                <h4 style="margin-top: 2rem;">Eligibility Criteria</h4>
+                <p id="eligibility" style="color: #94a3b8; margin-top: 1rem;">
+                    B.E / B.Tech / M.E / M.Tech in any engineering stream. 60% or 6.5 CGPA throughout academics. No active backlogs.
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 JobHub Portal. Built for Developers.</p>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        lucide.createIcons();
+
+        const companyData = {
+            google: {
+                name: "Google Hiring Process",
+                tagline: "The benchmark for technical recruitment.",
+                pattern: [
+                    { r: "Round 1", d: "Online Coding (2 Questions, 45-60 mins)" },
+                    { r: "Round 2-4", d: "Technical Interviews (DSA, System Design)" },
+                    { r: "Round 5", d: "Googliness & Leadership" }
+                ],
+                syllabus: ["Advanced Data Structures", "Dynamic Programming", "Scalable System Design", "Googliness (Values)"],
+                eligibility: "B.E / B.Tech / M.E / M.Tech. 6.5+ CGPA. Excellent problem-solving skills."
+            },
+            microsoft: {
+                name: "Microsoft Hiring Process",
+                tagline: "Focus on fundamentals and innovative thinking.",
+                pattern: [
+                    { r: "Round 1", d: "Online Assessment (3 Questions, 90 mins)" },
+                    { r: "Round 2-3", d: "Technical Interviews (DSA, OS, DBMS)" },
+                    { r: "Round 4", d: "AA/HR Round (Cultural Fit)" }
+                ],
+                syllabus: ["Object Oriented Programming", "Multi-threading", "Problem Solving", "Cloud Fundamentals"],
+                eligibility: "B.E / B.Tech in CS/IT. 70% or 7.0 CGPA throughout."
+            },
+            amazon: {
+                name: "Amazon Hiring Process",
+                tagline: "Customer obsession and Leadership Principles.",
+                pattern: [
+                    { r: "Round 1", d: "Online Assessment (2 DSA + SDE Simulation)" },
+                    { r: "Round 2-4", d: "Technical & LP Interviews" },
+                    { r: "Round 5", d: "Bar Raiser Interview" }
+                ],
+                syllabus: ["Binary Trees & Heaps", "Greedy Algorithms", "Leadership Principles", "Lower-level Design"],
+                eligibility: "Degree in Engineering. Strong foundation in Algorithms."
+            },
+            tcs: {
+                name: "TCS Hiring Process (NQT/Digital)",
+                tagline: "Premier entry-level hiring for Indian Engineering graduates.",
+                pattern: [
+                    { r: "Round 1", d: "Integrated Test (Aptitude, Verbal, Coding)" },
+                    { r: "Round 2", d: "Technical Interview" },
+                    { r: "Round 3", d: "MR & HR Interview" }
+                ],
+                syllabus: ["Quantitative Aptitude", "C/C++/Java Basics", "Operating Systems", "SQL Fundamentals"],
+                eligibility: "60% throughout (10th/12th/UG). Maximum 1 backlog allowed."
+            }
+        };
+
+        function showCompany(id) {
+            document.querySelectorAll('.company-select-card').forEach(c => c.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+
+            const data = companyData[id];
+            document.getElementById('company-name').innerText = data.name;
+            document.getElementById('company-tagline').innerText = data.tagline;
+            document.getElementById('eligibility').innerText = data.eligibility;
+
+            const pattern = document.getElementById('exam-pattern');
+            pattern.innerHTML = data.pattern.map(p => `
+                <div class="pattern-item">
+                    <h5>${p.r}</h5>
+                    <p>${p.d}</p>
+                </div>
+            `).join('');
+
+            const syllabus = document.getElementById('syllabus');
+            syllabus.innerHTML = data.syllabus.map(s => `
+                <li><i data-lucide="check-circle-2"></i> ${s}</li>
+            `).join('');
+            
+            lucide.createIcons();
+        }
+    </script>
+</body>
+</html>

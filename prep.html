@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preparation | JobHub</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/prep.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <nav class="glass scrolled">
+        <div class="logo">JobHub</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="jobs.html">Job Portal</a></li>
+            <li><a href="prep.html" class="active">Preparation</a></li>
+            <li><a href="hiring.html">Companies</a></li>
+            <li><a href="dsa-sheet.html">DSA Sheet</a></li>
+        </ul>
+        <button class="btn-primary">Daily Challenge</button>
+    </nav>
+
+    <main style="padding-top: 100px;">
+        <header class="section-title">
+            <h2>Preparation <span>Center</span></h2>
+            <p style="color: #94a3b8; margin-top: 1rem;">Master every aspect of the interview process with handpicked resources.</p>
+        </header>
+
+        <div class="prep-container">
+            <aside class="prep-sidebar">
+                <div class="prep-nav-item active" onclick="switchTab('aptitude')">
+                    <i data-lucide="calculator"></i>
+                    <span>Aptitude</span>
+                </div>
+                <div class="prep-nav-item" onclick="switchTab('dsa')">
+                    <i data-lucide="code"></i>
+                    <span>DSA Basics</span>
+                </div>
+                <div class="prep-nav-item" onclick="switchTab('technical')">
+                    <i data-lucide="cpu"></i>
+                    <span>Technical</span>
+                </div>
+                <div class="prep-nav-item" onclick="switchTab('hr')">
+                    <i data-lucide="users"></i>
+                    <span>HR Rounds</span>
+                </div>
+            </aside>
+
+            <div class="prep-content" id="prep-main-content">
+                <h3 id="content-title">Aptitude Preparation</h3>
+                <p id="content-desc" style="color: #94a3b8; margin-bottom: 2rem;">Comprehensive notes and practice problems for quantitative and logical reasoning.</p>
+                
+                <div class="topic-list" id="topic-list">
+                    <!-- Default: Aptitude Topics -->
+                    <div class="topic-card">
+                        <div class="topic-info">
+                            <h4>Quantitative Aptitude</h4>
+                            <p>Number Systems, Percentage, Profit & Loss, Time & Work.</p>
+                        </div>
+                        <a href="#" class="btn-outline">View Notes</a>
+                    </div>
+                    <div class="topic-card">
+                        <div class="topic-info">
+                            <h4>Logical Reasoning</h4>
+                            <p>Syllogism, Blood Relations, Coding-Decoding, Puzzles.</p>
+                        </div>
+                        <a href="#" class="btn-outline">View Notes</a>
+                    </div>
+                    <div class="topic-card">
+                        <div class="topic-info">
+                            <h4>Verbal Ability</h4>
+                            <p>Reading Comprehension, Sentence Completion, Grammar.</p>
+                        </div>
+                        <a href="#" class="btn-outline">View Notes</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 JobHub Portal. Built for Developers.</p>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        lucide.createIcons();
+
+        const prepData = {
+            aptitude: {
+                title: "Aptitude Preparation",
+                desc: "Comprehensive notes and practice problems for quantitative and logical reasoning.",
+                topics: [
+                    { name: "Quantitative Aptitude", detail: "Number Systems, Percentage, Profit & Loss, Time & Work." },
+                    { name: "Logical Reasoning", detail: "Syllogism, Blood Relations, Coding-Decoding, Puzzles." },
+                    { name: "Verbal Ability", detail: "Reading Comprehension, Sentence Completion, Grammar." }
+                ]
+            },
+            dsa: {
+                title: "DSA Basics",
+                desc: "Foundation of Data Structures and Algorithms for technical interviews.",
+                topics: [
+                    { name: "Arrays & Strings", detail: "Searching, Sorting, Two Pointers, Sliding Window." },
+                    { name: "Linked Lists", detail: "Singly, Doubly, Circular, and Common Operations." },
+                    { name: "Stacks & Queues", detail: "Implementations and Application-based problems." }
+                ]
+            },
+            technical: {
+                title: "Technical Concepts",
+                desc: "Core CS subjects like OOPS, DBMS, OS, and System Design.",
+                topics: [
+                    { name: "Object Oriented Programming", detail: "Classes, Objects, Inheritance, Polymorphism." },
+                    { name: "Database Management", detail: "SQL Queries, Normalization, Indexing, Transactions." },
+                    { name: "Operating Systems", detail: "Process Management, Deadlocks, Memory Management." }
+                ]
+            },
+            hr: {
+                title: "HR Rounds",
+                desc: "Behavioral questions and communication tips for final rounds.",
+                topics: [
+                    { name: "Tell me about yourself", detail: "How to introduce yourself professionally." },
+                    { name: "Strengths & Weaknesses", detail: "Identifying and presenting your core traits." },
+                    { name: "Behavioral Scenarios", detail: "STAR method for answering situation-based questions." }
+                ]
+            }
+        };
+
+        function switchTab(tab) {
+            // Update active state in sidebar
+            document.querySelectorAll('.prep-nav-item').forEach(item => item.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+
+            // Update content
+            const data = prepData[tab];
+            document.getElementById('content-title').innerText = data.title;
+            document.getElementById('content-desc').innerText = data.desc;
+
+            const list = document.getElementById('topic-list');
+            list.innerHTML = data.topics.map(topic => `
+                <div class="topic-card">
+                    <div class="topic-info">
+                        <h4>${topic.name}</h4>
+                        <p>${topic.detail}</p>
+                    </div>
+                    <a href="#" class="btn-outline">View Notes</a>
+                </div>
+            `).join('');
+        }
+    </script>
+</body>
+</html>
